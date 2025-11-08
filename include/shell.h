@@ -14,6 +14,12 @@
 #define ARGLEN 30
 #define PROMPT "BUNTY> "
 
+#define HISTORY_SIZE 20
+
+extern char* history[HISTORY_SIZE];
+extern int history_count;
+
+
 // Function prototypes
 char* read_cmd(char* prompt, FILE* fp);
 char** tokenize(char* cmdline);

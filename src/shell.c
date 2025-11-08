@@ -1,4 +1,9 @@
 #include "shell.h"
+#include <unistd.h>
+
+
+char* history[HISTORY_SIZE];
+int history_count = 0;
 
 char* read_cmd(char* prompt, FILE* fp) {
     printf("%s", prompt);
@@ -62,7 +67,6 @@ char** tokenize(char* cmdline) {
 }
 
 
-#include <unistd.h>
 
 int handle_builtin(char** arglist) {
     if (arglist[0] == NULL) return 0;
@@ -100,6 +104,15 @@ int handle_builtin(char** arglist) {
         printf("Job control not yet implemented.\n");
         return 1;
     }
+
+	// history
+    if (strcmp(arglist[0], "history") == 0) {
+        for (int i = 0; i < history_count; i++) {
+        printf("%d  %s\n", i+1, history[i]);
+    }
+    return 1;
+}
+
 
     return 0; // Not a built-in
 }
