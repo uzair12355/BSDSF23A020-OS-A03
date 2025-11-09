@@ -90,6 +90,7 @@ int handle_builtin(char** arglist) {
         printf("  exit            : Exit the shell.\n");
         printf("  help            : Show help.\n");
         printf("  jobs            : Show job placeholder.\n");
+	printf("  set             : list shell variables.\n");
         return 1;
     }
 
